@@ -39,6 +39,25 @@ private CRUD Perintah;
             modelPegawai.addColumn("Jenis Kelamin");
             modelPegawai.addColumn("Status");
             
+            Statement tampilData = Perintah.koneksidb.createStatement();
+            ResultSet barisData = tampilData.executeQuery("SELECT * FROM t_pegawai");
+            while (barisData.next()) {
+                Object[] isiBaris = {
+                    barisData.getString("id_pegawai"),
+                    barisData.getString("nama"),
+                    barisData.getString("tempat_lahir"),
+                    barisData.getString("tanggal_lahir"),
+                    barisData.getString("pekerjaan"),
+                    barisData.getString("no_hp"),
+                    barisData.getString("alamat"),
+                    barisData.getString("golongan_darah"),
+                    barisData.getString("agama"),
+                    barisData.getString("jenis_kelamin"),
+                    barisData.getString("status1")
+                };
+                modelPegawai.addRow(isiBaris);
+            }
+            
             tablePegawai.setModel(modelPegawai);
         } catch (Exception e) {
         }
@@ -185,6 +204,16 @@ private CRUD Perintah;
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tablePegawai.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tablePegawaiMouseClicked(evt);
+            }
+        });
+        tablePegawai.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                tablePegawaiKeyPressed(evt);
+            }
+        });
         jScrollPane1.setViewportView(tablePegawai);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -206,7 +235,7 @@ private CRUD Perintah;
                                     .addComponent(txtSts)
                                     .addGroup(layout.createSequentialGroup()
                                         .addComponent(jButton1)
-                                        .addGap(188, 188, 188)
+                                        .addGap(259, 259, 259)
                                         .addComponent(jButton2)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                         .addComponent(jButton3)
@@ -353,6 +382,7 @@ private CRUD Perintah;
                 String jk = txtJk.getText();
                 String sts = txtSts.getText();
                 Perintah.ubahPegawai(pgw, nm, tml, tgl, pkj, no, almt, go, agm, jk, sts);
+                tampilDataPegawai();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
@@ -421,6 +451,7 @@ private CRUD Perintah;
                     txtAgm.setText(Perintah.VAR_AGAMA);
                     txtJk.setText(Perintah.VAR_JENIS_KELAMIN);
                     txtSts.setText(Perintah.VAR_STATUS1);
+                    tampilDataPegawai();
                 }
             }
         } catch (Exception e) {
@@ -453,6 +484,7 @@ private CRUD Perintah;
                 txtAgm.setText(null);
                 txtJk.setText(null);
                 txtSts.setText(null);
+                tampilDataPegawai();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e);
@@ -481,6 +513,43 @@ private CRUD Perintah;
             JOptionPane.showMessageDialog(null, e.getMessage());
         }
     }//GEN-LAST:event_txtPgwKeyPressed
+
+    private void tablePegawaiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tablePegawaiKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_tablePegawaiKeyPressed
+
+    private void tablePegawaiMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tablePegawaiMouseClicked
+        // TODO add your handling code here:
+        try {
+            int baris = tablePegawai.getSelectedRow();
+
+            String tampungIdPegawai = tablePegawai.getValueAt(baris, 0).toString();
+            String tampungNama = tablePegawai.getValueAt(baris, 1).toString();
+            String tampungTempatLahir = tablePegawai.getValueAt(baris, 2).toString();
+            String tampungTanggalLahir = tablePegawai.getValueAt(baris, 3).toString();
+            String tampungPekerjaan = tablePegawai.getValueAt(baris, 4).toString();
+            String tampungNoHp = tablePegawai.getValueAt(baris, 5).toString();
+            String tampungAlamat = tablePegawai.getValueAt(baris, 6).toString();
+            String tampungGolDarah = tablePegawai.getValueAt(baris, 7).toString();
+            String tampungAgama = tablePegawai.getValueAt(baris, 8).toString();
+            String tampungJenisKelamin = tablePegawai.getValueAt(baris, 9).toString();
+            String tampungStatus = tablePegawai.getValueAt(baris, 10).toString();
+
+            txtPgw.setText(tampungIdPegawai);
+            txtNm.setText(tampungNama);
+            txtTml.setText(tampungTempatLahir);
+            txtTgl.setText(tampungTanggalLahir);
+            txtPkj.setText(tampungPekerjaan);
+            txtNo.setText(tampungNoHp);
+            txtAlmt.setText(tampungAlamat);
+            txtGo.setText(tampungGolDarah);
+            txtAgm.setText(tampungAgama);
+            txtJk.setText(tampungJenisKelamin);
+            txtSts.setText(tampungStatus);
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+    }//GEN-LAST:event_tablePegawaiMouseClicked
 
     /**
      * @param args the command line arguments

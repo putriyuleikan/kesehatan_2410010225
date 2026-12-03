@@ -252,7 +252,9 @@ private CRUD Perintah;
                 txtNama.setText(Perintah.VAR_NAMA);
                 txtUsn.setText(Perintah.VAR_USERNAME);
                 txtPw.setText(Perintah.VAR_PASSWORD);
-                txtLvl.setText(Perintah.VAR_LEVEL);}
+                txtLvl.setText(Perintah.VAR_LEVEL);
+                tampilDataUser();
+                }
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
@@ -271,6 +273,7 @@ private CRUD Perintah;
                 String pw = txtPw.getText();
                 String lvl = txtLvl.getText();
                 Perintah.ubahUser(usn, nm, pw, lvl);
+                tampilDataUser();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
@@ -308,6 +311,7 @@ private CRUD Perintah;
                 txtNama.setText(null);
                 txtPw.setText(null);
                 txtLvl.setText(null);
+                tampilDataUser();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e);

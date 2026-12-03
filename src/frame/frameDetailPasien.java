@@ -25,22 +25,44 @@ private CRUD Perintah;
     }
     
     private void tampilDataDetailPasien(){
-        DefaultTableModel modelDetailPasien = new DefaultTableModel();
-        modelDetailPasien.addColumn("Id Detail");
-        modelDetailPasien.addColumn("Id Pasien");
-        modelDetailPasien.addColumn("Id Pegawai");
-        modelDetailPasien.addColumn("Tanggal");
-        modelDetailPasien.addColumn("Nama");
-        modelDetailPasien.addColumn("Poli");
-        modelDetailPasien.addColumn("Nama Dokter");
-        modelDetailPasien.addColumn("No Dokter");
-        modelDetailPasien.addColumn("No Apoteker");
-        modelDetailPasien.addColumn("No Kasir");
-        modelDetailPasien.addColumn("Status Periksa");
-        modelDetailPasien.addColumn("Checkup");
-        
-        tableDetailPasien.setModel(modelDetailPasien);
-    
+        try{
+            DefaultTableModel modelDetailPasien = new DefaultTableModel();
+            modelDetailPasien.addColumn("Id Detail");
+            modelDetailPasien.addColumn("Id Pasien");
+            modelDetailPasien.addColumn("Id Pegawai");
+            modelDetailPasien.addColumn("Tanggal");
+            modelDetailPasien.addColumn("Nama");
+            modelDetailPasien.addColumn("Poli");
+            modelDetailPasien.addColumn("Nama Dokter");
+            modelDetailPasien.addColumn("No Dokter");
+            modelDetailPasien.addColumn("No Apoteker");
+            modelDetailPasien.addColumn("No Kasir");
+            modelDetailPasien.addColumn("Status Periksa");
+            modelDetailPasien.addColumn("Checkup");
+
+            Statement tampilData = Perintah.koneksidb.createStatement();
+            ResultSet barisData = tampilData.executeQuery("SELECT * FROM t_detail_pasien");
+            while (barisData.next()) {
+                Object[] isiBaris = {
+                    barisData.getString("id_detail"),
+                    barisData.getString("id_pasien"),
+                    barisData.getString("id_pegawai"),
+                    barisData.getString("tanggal"),
+                    barisData.getString("nama"),
+                    barisData.getString("poli"),
+                    barisData.getString("nama_dokter"),
+                    barisData.getString("no_dokter"),
+                    barisData.getString("no_apoteker"),
+                    barisData.getString("no_kasir"),
+                    barisData.getString("status_periksa"),
+                    barisData.getString("checkup")
+                };
+                modelDetailPasien.addRow(isiBaris);
+            }
+
+            tableDetailPasien.setModel(modelDetailPasien);
+        } catch (Exception e) {
+        }
     }
 
     /**
@@ -152,6 +174,11 @@ private CRUD Perintah;
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tableDetailPasien.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tableDetailPasienMouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(tableDetailPasien);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -341,6 +368,7 @@ private CRUD Perintah;
                     txtNk.setText(Perintah.VAR_NO_KASIR);
                     txtSp.setText(Perintah.VAR_STATUS_PERIKSA);
                     txtCk.setText(Perintah.VAR_CHECKUP);
+                    tampilDataDetailPasien();
                 }
             }
         } catch (Exception e) {
@@ -373,6 +401,7 @@ private CRUD Perintah;
                 String sp = txtSp.getText();
                 String ck = txtCk.getText();
                 Perintah.ubahDetailPasien(id, ips, ipg, tgl, nm, poli, nd, ndk, na, nk, sp, ck);
+                tampilDataDetailPasien();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
@@ -433,11 +462,47 @@ private CRUD Perintah;
                 txtNk.setText(null);
                 txtSp.setText(null);
                 txtCk.setText(null);
+                tampilDataDetailPasien();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e);
         }
     }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void tableDetailPasienMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tableDetailPasienMouseClicked
+        // TODO add your handling code here:
+        try {
+            int baris = tableDetailPasien.getSelectedRow();
+
+            String tampungIdDetail = tableDetailPasien.getValueAt(baris, 0).toString();
+            String tampungIdPasien = tableDetailPasien.getValueAt(baris, 1).toString();
+            String tampungIdPegawai = tableDetailPasien.getValueAt(baris, 2).toString();
+            String tampungTanggal = tableDetailPasien.getValueAt(baris, 3).toString();
+            String tampungNama = tableDetailPasien.getValueAt(baris, 4).toString();
+            String tampungPoli = tableDetailPasien.getValueAt(baris, 5).toString();
+            String tampungNamaDokter = tableDetailPasien.getValueAt(baris, 6).toString();
+            String tampungNoDokter = tableDetailPasien.getValueAt(baris, 7).toString();
+            String tampungNoApoteker = tableDetailPasien.getValueAt(baris, 8).toString();
+            String tampungNoKasir = tableDetailPasien.getValueAt(baris, 9).toString();
+            String tampungStatusPeriksa = tableDetailPasien.getValueAt(baris, 10).toString();
+            String tampungCheckup = tableDetailPasien.getValueAt(baris, 11).toString();
+
+            txtId.setText(tampungIdDetail);
+            txtIps.setText(tampungIdPasien);
+            txtIpg.setText(tampungIdPegawai);
+            txtTgl.setText(tampungTanggal);
+            txtNm.setText(tampungNama);
+            txtPoli.setText(tampungPoli);
+            txtNd.setText(tampungNamaDokter);
+            txtNdk.setText(tampungNoDokter);
+            txtNa.setText(tampungNoApoteker);
+            txtNk.setText(tampungNoKasir);
+            txtSp.setText(tampungStatusPeriksa);
+            txtCk.setText(tampungCheckup);
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+    }//GEN-LAST:event_tableDetailPasienMouseClicked
 
     /**
      * @param args the command line arguments

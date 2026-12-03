@@ -26,11 +26,25 @@ public class frameCatatan extends javax.swing.JFrame {
     }
     
     private void tampilDataCatatan(){
-        DefaultTableModel modelCatatan = new DefaultTableModel();
-        modelCatatan.addColumn("Id Resep");
-        modelCatatan.addColumn("Catatan");
-        
-        tableCatatan.setModel(modelCatatan);
+        try {
+            DefaultTableModel modelCatatan = new DefaultTableModel();
+            modelCatatan.addColumn("Id Resep");
+            modelCatatan.addColumn("Catatan");
+
+            Statement tampilData = Perintah.koneksidb.createStatement();
+            ResultSet barisData = tampilData.executeQuery("SELECT * FROM t_catatan");
+            while (barisData.next()) {
+                Object[] isiBaris = {
+                    barisData.getString("id_resep"),
+                    barisData.getString("catatan")
+                };
+                modelCatatan.addRow(isiBaris);
+            }
+
+            tableCatatan.setModel(modelCatatan);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.getMessage());
+        }
     }
 
     /**
@@ -109,6 +123,11 @@ public class frameCatatan extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tableCatatan.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tableCatatanMouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(tableCatatan);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -181,6 +200,7 @@ public class frameCatatan extends javax.swing.JFrame {
 
                 if (Perintah.DUPLIKASI == true) {
                     txtcatatan.setText(Perintah.VAR_CATATAN);
+                    tampilDataCatatan();
                 }
             }
         } catch (Exception e) {
@@ -198,6 +218,7 @@ public class frameCatatan extends javax.swing.JFrame {
                 String rsp = txtidResep.getText();
                 String cttn = txtcatatan.getText();
                 Perintah.ubahCatatan(rsp, cttn);
+                tampilDataCatatan();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
@@ -233,11 +254,27 @@ public class frameCatatan extends javax.swing.JFrame {
                 Perintah.hapusCatatan(rsp);
                 txtidResep.setText(null);
                 txtcatatan.setText(null);
+                tampilDataCatatan();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e);
         }
     }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void tableCatatanMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tableCatatanMouseClicked
+        // TODO add your handling code here:
+        try {
+            int baris = tableCatatan.getSelectedRow();
+
+            String tampungIdResep = tableCatatan.getValueAt(baris, 0).toString();
+            String tampungCatatan = tableCatatan.getValueAt(baris, 1).toString();
+
+            txtidResep.setText(tampungIdResep);
+            txtcatatan.setText(tampungCatatan);
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+    }//GEN-LAST:event_tableCatatanMouseClicked
 
     /**
      * @param args the command line arguments

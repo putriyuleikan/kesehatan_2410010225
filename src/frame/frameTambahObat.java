@@ -37,6 +37,23 @@ private CRUD Perintah;
             modelTambahObat.addColumn("Keterangan");
             modelTambahObat.addColumn("Harga");
             
+            Statement tampilData = Perintah.koneksidb.createStatement();
+            ResultSet barisData = tampilData.executeQuery("SELECT * FROM t_tambah_obat");
+            while (barisData.next()) {
+                Object[] isiBaris = {
+                    barisData.getString("id_obat_detail"),
+                    barisData.getString("id_obat"),
+                    barisData.getString("nama_obat"),
+                    barisData.getString("stok"),
+                    barisData.getString("takaran"),
+                    barisData.getString("tanggal_awal"),
+                    barisData.getString("tanggal_kadaluarsa"),
+                    barisData.getString("keterangan"),
+                    barisData.getString("harga")
+                };
+            modelTambahObat.addRow(isiBaris);
+        }
+            
             tableTambahObat.setModel(modelTambahObat);
         } catch (Exception e) {
         }
@@ -136,6 +153,11 @@ private CRUD Perintah;
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tableTambahObat.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tableTambahObatMouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(tableTambahObat);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -278,6 +300,7 @@ private CRUD Perintah;
                     txtTgk.setText(Perintah.VAR_TANGGAL_KADALUARSA);
                     txtKt.setText(Perintah.VAR_KETERANGAN);
                     txtHrg.setText(Perintah.VAR_HARGA);
+                    tampilDataTambahObat();
                 }
             }
         } catch (Exception e) {
@@ -306,6 +329,7 @@ private CRUD Perintah;
                 String kt = txtKt.getText();
                 int hrg = Integer.parseInt(txtHrg.getText());
                 Perintah.ubahTambahObat(id, io, no, stk, tak, tga, tgk, kt, hrg);
+                tampilDataTambahObat();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
@@ -334,6 +358,7 @@ private CRUD Perintah;
                 txtTgk.setText(null);
                 txtKt.setText(null);
                 txtHrg.setText(null);
+                tampilDataTambahObat();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e);
@@ -360,6 +385,35 @@ private CRUD Perintah;
             JOptionPane.showMessageDialog(null, e.getMessage());
         }
     }//GEN-LAST:event_txtIdKeyPressed
+
+    private void tableTambahObatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tableTambahObatMouseClicked
+        // TODO add your handling code here:
+        try {
+            int baris = tableTambahObat.getSelectedRow();
+
+            String tampungIdDetail = tableTambahObat.getValueAt(baris, 0).toString();
+            String tampungIdObat = tableTambahObat.getValueAt(baris, 1).toString();
+            String tampungNamaObat = tableTambahObat.getValueAt(baris, 2).toString();
+            String tampungStok = tableTambahObat.getValueAt(baris, 3).toString();
+            String tampungTakaran = tableTambahObat.getValueAt(baris, 4).toString();
+            String tampungTglAwal = tableTambahObat.getValueAt(baris, 5).toString();
+            String tampungTglKadaluarsa = tableTambahObat.getValueAt(baris, 6).toString();
+            String tampungKeterangan = tableTambahObat.getValueAt(baris, 7).toString();
+            String tampungHarga = tableTambahObat.getValueAt(baris, 8).toString();
+
+            txtId.setText(tampungIdDetail);
+            txtIo.setText(tampungIdObat);
+            txtNo.setText(tampungNamaObat);
+            txtStk.setText(tampungStok);
+            txtTak.setText(tampungTakaran);
+            txtTga.setText(tampungTglAwal);
+            txtTgk.setText(tampungTglKadaluarsa);
+            txtKt.setText(tampungKeterangan);
+            txtHrg.setText(tampungHarga);
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+    }//GEN-LAST:event_tableTambahObatMouseClicked
 
     /**
      * @param args the command line arguments

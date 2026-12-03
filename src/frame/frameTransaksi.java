@@ -35,6 +35,21 @@ private CRUD Perintah;
             modelTransaksi.addColumn("Stok");
             modelTransaksi.addColumn("Harga");
             
+            Statement tampilData = Perintah.koneksidb.createStatement();
+            ResultSet barisData = tampilData.executeQuery("SELECT*FROM t_transaksi");
+            while (barisData.next()){
+                Object [] isiBaris = {
+                    barisData.getString("id_resep"),
+                    barisData.getString("id_pasien"),
+                    barisData.getString("tanggal"),
+                    barisData.getString("nama"),
+                    barisData.getString("obat"),
+                    barisData.getString("stok"),
+                    barisData.getString("harga"),
+                };
+                modelTransaksi.addRow(isiBaris);
+            }
+            
             tableTransaksi.setModel(modelTransaksi);
         } catch (Exception e) {
         }
@@ -123,6 +138,11 @@ private CRUD Perintah;
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tableTransaksi.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tableTransaksiMouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(tableTransaksi);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -255,6 +275,7 @@ private CRUD Perintah;
                 txtOb.setText(Perintah.VAR_OBAT);
                 txtSt.setText(Perintah.VAR_STOK);
                 txtHrg.setText(Perintah.VAR_HARGA);
+                tampilDataTransaksi();
             }
         }
         } catch (Exception e) {
@@ -282,6 +303,7 @@ private CRUD Perintah;
                 int stk = Integer.parseInt(txtSt.getText().trim());
                 int hrg = Integer.parseInt(txtHrg.getText().trim());
                 Perintah.ubahTransaksi(ir, ip, tgl, nm, ob, stk, hrg);
+                tampilDataTransaksi();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
@@ -310,6 +332,7 @@ private CRUD Perintah;
             txtOb.setText(null);
             txtSt.setText(null);
             txtHrg.setText(null);
+            tampilDataTransaksi();
         }
     } catch (Exception e) {
         JOptionPane.showMessageDialog(null, e);
@@ -334,6 +357,32 @@ private CRUD Perintah;
         JOptionPane.showMessageDialog(null, e.getMessage());
     }
     }//GEN-LAST:event_txtIrKeyPressed
+
+    private void tableTransaksiMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tableTransaksiMouseClicked
+        // TODO add your handling code here:
+        try {
+            int  baris = tableTransaksi.getSelectedRow();
+            
+            String tampungIdResep = tableTransaksi.getValueAt(baris,0).toString();
+            String tampungIdPasien = tableTransaksi.getValueAt(baris,1).toString();
+            String tampungTanggal = tableTransaksi.getValueAt(baris,2).toString();
+            String tampungNama = tableTransaksi.getValueAt(baris,3).toString();
+            String tampungObat = tableTransaksi.getValueAt(baris,4).toString();
+            String tampungStok = tableTransaksi.getValueAt(baris,5).toString();
+            String tampungHarga = tableTransaksi.getValueAt(baris,6).toString();
+
+            txtIr.setText(tampungIdResep);
+            txtIp.setText(tampungIdPasien);
+            txtTgl.setText(tampungTanggal);
+            txtNm.setText(tampungNama);
+            txtOb.setText(tampungObat);
+            txtSt.setText(tampungStok);
+            txtHrg.setText(tampungHarga);
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+        
+    }//GEN-LAST:event_tableTransaksiMouseClicked
 
     /**
      * @param args the command line arguments

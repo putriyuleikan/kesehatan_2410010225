@@ -32,6 +32,18 @@ private CRUD Perintah;
             modelResepDokter.addColumn("Id Obat");
             modelResepDokter.addColumn("Tanggal");
             
+            Statement tampilData = Perintah.koneksidb.createStatement();
+            ResultSet barisData = tampilData.executeQuery("SELECT * FROM t_resep_dokter");
+            while (barisData.next()) {
+                Object[] isiBaris = {
+                    barisData.getString("id_resep"),
+                    barisData.getString("id_pasien"),
+                    barisData.getString("id_obat"),
+                    barisData.getString("tanggal")
+                };
+            modelResepDokter.addRow(isiBaris);
+        }
+            
             tableResepDokter.setModel(modelResepDokter);
         } catch (Exception e) {
         }
@@ -108,6 +120,11 @@ private CRUD Perintah;
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tableResepDokter.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tableResepDokterMouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(tableResepDokter);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -209,6 +226,7 @@ private CRUD Perintah;
                     txtIp.setText(Perintah.VAR_ID_PASIEN);
                     txtIo.setText(Perintah.VAR_ID_OBAT);
                     txtTgl.setText(Perintah.VAR_TANGGAL);
+                    tampilDataResepDokter();
                 }
             }
         } catch (Exception e) {
@@ -229,6 +247,7 @@ private CRUD Perintah;
                 String io = txtIo.getText();
                 java.sql.Date tgl = java.sql.Date.valueOf(txtTgl.getText());
                 Perintah.ubahResepDokter(ir, ip, io, tgl);
+                tampilDataResepDokter();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
@@ -265,11 +284,31 @@ private CRUD Perintah;
                 txtIp.setText(null);
                 txtIo.setText(null);
                 txtTgl.setText(null);
+                tampilDataResepDokter();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e);
         }
     }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void tableResepDokterMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tableResepDokterMouseClicked
+        // TODO add your handling code here:
+        try {
+            int baris = tableResepDokter.getSelectedRow();
+
+            String tampungIdResep = tableResepDokter.getValueAt(baris, 0).toString();
+            String tampungIdPasien = tableResepDokter.getValueAt(baris, 1).toString();
+            String tampungIdObat = tableResepDokter.getValueAt(baris, 2).toString();
+            String tampungTanggal = tableResepDokter.getValueAt(baris, 3).toString();
+
+            txtIr.setText(tampungIdResep);
+            txtIp.setText(tampungIdPasien);
+            txtIo.setText(tampungIdObat);
+            txtTgl.setText(tampungTanggal);
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+    }//GEN-LAST:event_tableResepDokterMouseClicked
 
     /**
      * @param args the command line arguments

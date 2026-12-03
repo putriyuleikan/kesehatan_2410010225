@@ -34,6 +34,20 @@ private CRUD Perintah;
             modelRekamMedis.addColumn("Keterangan 1");
             modelRekamMedis.addColumn("Keterangan 2");
             
+            Statement tampilData = Perintah.koneksidb.createStatement();
+            ResultSet barisData = tampilData.executeQuery("SELECT * FROM t_rekam_medis");
+            while (barisData.next()) {
+                Object[] isiBaris = {
+                    barisData.getString("id_rekam"),
+                    barisData.getString("id_pasien"),
+                    barisData.getString("nama_dokter"),
+                    barisData.getString("tanggal"),
+                    barisData.getString("keterangan1"),
+                    barisData.getString("keterangan2")
+                };
+            modelRekamMedis.addRow(isiBaris);
+        }
+            
             tableRekamMedis.setModel(modelRekamMedis);
         } catch (Exception e) {
         }
@@ -118,6 +132,11 @@ private CRUD Perintah;
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tableRekamMedis.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tableRekamMedisMouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(tableRekamMedis);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -125,38 +144,39 @@ private CRUD Perintah;
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel6)
-                        .addGap(72, 72, 72)
+                        .addContainerGap()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(jButton1)
-                                .addGap(28, 28, 28)
-                                .addComponent(jButton2)
-                                .addGap(26, 26, 26)
-                                .addComponent(jButton3))
-                            .addComponent(txtKt2)))
+                                .addComponent(jLabel6)
+                                .addGap(72, 72, 72)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(jButton1)
+                                        .addGap(28, 28, 28)
+                                        .addComponent(jButton2)
+                                        .addGap(26, 26, 26)
+                                        .addComponent(jButton3))
+                                    .addComponent(txtKt2)))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel2)
+                                    .addComponent(jLabel3)
+                                    .addComponent(jLabel1)
+                                    .addComponent(jLabel4)
+                                    .addComponent(jLabel5))
+                                .addGap(72, 72, 72)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(txtKt1)
+                                    .addComponent(txtTgl)
+                                    .addComponent(txtNd)
+                                    .addComponent(txtIp)
+                                    .addComponent(txtIr)))))
                     .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel2)
-                            .addComponent(jLabel3)
-                            .addComponent(jLabel1)
-                            .addComponent(jLabel4)
-                            .addComponent(jLabel5))
-                        .addGap(72, 72, 72)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtKt1)
-                            .addComponent(txtTgl)
-                            .addComponent(txtNd)
-                            .addComponent(txtIp)
-                            .addComponent(txtIr))))
-                .addContainerGap(142, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(75, 75, 75))
+                        .addGap(57, 57, 57)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 521, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(29, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -235,6 +255,7 @@ private CRUD Perintah;
                     txtTgl.setText(Perintah.VAR_TANGGAL);
                     txtKt1.setText(Perintah.VAR_KETERANGAN1);
                     txtKt2.setText(Perintah.VAR_KETERANGAN2);
+                    tampilDataRekamMedis();
                 }
             }
         } catch (Exception e) {
@@ -258,6 +279,7 @@ private CRUD Perintah;
                 String k1 = txtKt1.getText();
                 String k2 = txtKt2.getText();
                 Perintah.ubahRekamMedis(ir, ip, nd, tgl, k1, k2);
+                tampilDataRekamMedis();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
@@ -281,6 +303,7 @@ private CRUD Perintah;
                 txtTgl.setText(null);
                 txtKt1.setText(null);
                 txtKt2.setText(null);
+                tampilDataRekamMedis();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e);
@@ -304,6 +327,29 @@ private CRUD Perintah;
             JOptionPane.showMessageDialog(null, e.getMessage());
         }
     }//GEN-LAST:event_txtIrKeyPressed
+
+    private void tableRekamMedisMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tableRekamMedisMouseClicked
+        // TODO add your handling code here:
+        try {
+            int baris = tableRekamMedis.getSelectedRow();
+
+            String tampungIdRekam = tableRekamMedis.getValueAt(baris, 0).toString();
+            String tampungIdPasien = tableRekamMedis.getValueAt(baris, 1).toString();
+            String tampungNamaDokter = tableRekamMedis.getValueAt(baris, 2).toString();
+            String tampungTanggal = tableRekamMedis.getValueAt(baris, 3).toString();
+            String tampungKet1 = tableRekamMedis.getValueAt(baris, 4).toString();
+            String tampungKet2 = tableRekamMedis.getValueAt(baris, 5).toString();
+
+            txtIr.setText(tampungIdRekam);
+            txtIp.setText(tampungIdPasien);
+            txtNd.setText(tampungNamaDokter);
+            txtTgl.setText(tampungTanggal);
+            txtKt1.setText(tampungKet1);
+            txtKt2.setText(tampungKet2);
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+    }//GEN-LAST:event_tableRekamMedisMouseClicked
 
     /**
      * @param args the command line arguments

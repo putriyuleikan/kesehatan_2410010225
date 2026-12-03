@@ -41,6 +41,26 @@ private CRUD Perintah;
             modelPasien.addColumn("Jenis Kelamin");
             modelPasien.addColumn("Tanggal Daftar");
             
+            Statement tampilData = Perintah.koneksidb.createStatement();
+            ResultSet barisData = tampilData.executeQuery("SELECT * FROM t_pasien");
+            while (barisData.next()) {
+                Object[] isiBaris = {
+                    barisData.getString("id_pasien"),
+                    barisData.getString("ktp"),
+                    barisData.getString("nama"),
+                    barisData.getString("tempat_lahir"),
+                    barisData.getString("tanggal_lahir"),
+                    barisData.getString("no_hp"),
+                    barisData.getString("alamat"),
+                    barisData.getString("pekerjaan"),
+                    barisData.getString("golongan_darah"),
+                    barisData.getString("agama"),
+                    barisData.getString("jenis_kelamin"),
+                    barisData.getString("tanggal_daftar")
+                };
+                modelPasien.addRow(isiBaris);
+            }
+            
             tablePasien.setModel(modelPasien);
         } catch (Exception e) {
         }
@@ -161,6 +181,11 @@ private CRUD Perintah;
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tablePasien.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tablePasienMouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(tablePasien);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -364,6 +389,7 @@ private CRUD Perintah;
                     txtAgm.setText(Perintah.VAR_AGAMA);
                     txtJk.setText(Perintah.VAR_JENIS_KELAMIN);
                     txtTd.setText(Perintah.VAR_TANGGAL_DAFTAR);
+                    tampilDataPasien();
                 }
             }
         } catch (Exception e) {
@@ -396,6 +422,7 @@ private CRUD Perintah;
                 String jk = txtJk.getText();
                 java.sql.Date td = java.sql.Date.valueOf(txtTd.getText());
                 Perintah.ubahPasien(ip, ktp, nm, tml, tgl, no, almt, pkj, gd, agm, jk, td);
+                tampilDataPasien();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
@@ -428,6 +455,7 @@ private CRUD Perintah;
                 txtAgm.setText(null);
                 txtJk.setText(null);
                 txtTd.setText(null);
+                tampilDataPasien();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e);
@@ -457,6 +485,41 @@ private CRUD Perintah;
             JOptionPane.showMessageDialog(null, e.getMessage());
         }
     }//GEN-LAST:event_txtIpKeyPressed
+
+    private void tablePasienMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tablePasienMouseClicked
+        // TODO add your handling code here:
+        try {
+            int baris = tablePasien.getSelectedRow();
+
+            String tampungIdPasien = tablePasien.getValueAt(baris, 0).toString();
+            String tampungKtp = tablePasien.getValueAt(baris, 1).toString();
+            String tampungNama = tablePasien.getValueAt(baris, 2).toString();
+            String tampungTempatLahir = tablePasien.getValueAt(baris, 3).toString();
+            String tampungTanggalLahir = tablePasien.getValueAt(baris, 4).toString();
+            String tampungNoHp = tablePasien.getValueAt(baris, 5).toString();
+            String tampungAlamat = tablePasien.getValueAt(baris, 6).toString();
+            String tampungPekerjaan = tablePasien.getValueAt(baris, 7).toString();
+            String tampungGolDarah = tablePasien.getValueAt(baris, 8).toString();
+            String tampungAgama = tablePasien.getValueAt(baris, 9).toString();
+            String tampungJenisKelamin = tablePasien.getValueAt(baris, 10).toString();
+            String tampungTanggalDaftar = tablePasien.getValueAt(baris, 11).toString();
+
+            txtIp.setText(tampungIdPasien);
+            txtKtp.setText(tampungKtp);
+            txtNm.setText(tampungNama);
+            txtTml.setText(tampungTempatLahir);
+            txtTgl.setText(tampungTanggalLahir);
+            txtNo.setText(tampungNoHp);
+            txtAlmt.setText(tampungAlamat);
+            txtPkj.setText(tampungPekerjaan);
+            txtGd.setText(tampungGolDarah);
+            txtAgm.setText(tampungAgama);
+            txtJk.setText(tampungJenisKelamin);
+            txtTd.setText(tampungTanggalDaftar);
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+    }//GEN-LAST:event_tablePasienMouseClicked
 
     /**
      * @param args the command line arguments

@@ -24,14 +24,30 @@ private CRUD Perintah;
     }
     
     private void tampilDataDetailTransaksi(){
-        DefaultTableModel modelDetailTransaksi = new DefaultTableModel();
-        modelDetailTransaksi.addColumn("Id Resep");
-        modelDetailTransaksi.addColumn("Id Pasien");
-        modelDetailTransaksi.addColumn("Total");
-        modelDetailTransaksi.addColumn("Pembayaran");
-        modelDetailTransaksi.addColumn("Kembali");
-        
-        tableDetailTransaksi.setModel(modelDetailTransaksi);
+        try {
+            DefaultTableModel modelDetailTransaksi = new DefaultTableModel();
+            modelDetailTransaksi.addColumn("Id Resep");
+            modelDetailTransaksi.addColumn("Id Pasien");
+            modelDetailTransaksi.addColumn("Total");
+            modelDetailTransaksi.addColumn("Pembayaran");
+            modelDetailTransaksi.addColumn("Kembali");
+
+            Statement tampilData = Perintah.koneksidb.createStatement();
+            ResultSet barisData = tampilData.executeQuery("SELECT * FROM t_detail_transaksi");
+            while (barisData.next()) {
+                Object[] isiBaris = {
+                    barisData.getString("id_resep"),
+                    barisData.getString("id_pasien"),
+                    barisData.getString("total"),
+                    barisData.getString("pembayaran"),
+                    barisData.getString("kembali")
+                };
+                modelDetailTransaksi.addRow(isiBaris);
+            }
+
+            tableDetailTransaksi.setModel(modelDetailTransaksi);
+       } catch (Exception e) {
+        }
     }
 
     /** This method is called from within the constructor to
@@ -109,6 +125,11 @@ private CRUD Perintah;
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tableDetailTransaksi.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tableDetailTransaksiMouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(tableDetailTransaksi);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -213,6 +234,7 @@ private CRUD Perintah;
                     txtTtl.setText(Perintah.VAR_TOTAL);
                     txtPb.setText(Perintah.VAR_PEMBAYARAN);
                     txtKem.setText(Perintah.VAR_KEMBALI);
+                    tampilDataDetailTransaksi();
                 }
             }
         } catch (Exception e) {
@@ -235,6 +257,7 @@ private CRUD Perintah;
                 int pb = Integer.parseInt(txtPb.getText());
                 int kem = Integer.parseInt(txtKem.getText());
                 Perintah.ubahDetailTransaksi(ir, ip, ttl, pb, kem);
+                tampilDataDetailTransaksi();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
@@ -259,24 +282,48 @@ private CRUD Perintah;
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         // TODO add your handling code here:
-        try {
+try {
             if (txtIr.getText().isEmpty() && txtIp.getText().isEmpty() &&
                 txtTtl.getText().isEmpty() && txtPb.getText().isEmpty() &&
                 txtKem.getText().isEmpty()) {
-                JOptionPane.showMessageDialog(null, "Silahkan Pilih Data Terlebih Dahulu");
+                JOptionPane.showMessageDialog(null, "Silahkan Pilih Data terlebih dahulu");
                 txtIr.requestFocus();
             } else {
                 String ir = txtIr.getText();
                 String ip = txtIp.getText();
-                int ttl = Integer.parseInt(txtTtl.getText());
-                int pb = Integer.parseInt(txtPb.getText());
-                int kem = Integer.parseInt(txtKem.getText());
-                Perintah.ubahDetailTransaksi(ir, ip, ttl, pb, kem);
+                Perintah.hapusDetailTransaksi(ir,ip);
+                txtIr.setText(null);
+                txtIp.setText(null);
+                txtTtl.setText(null);
+                txtPb.setText(null);
+                txtKem.setText(null);
+                tampilDataDetailTransaksi();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
         }
     }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void tableDetailTransaksiMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tableDetailTransaksiMouseClicked
+        // TODO add your handling code here:
+        try {
+            int baris = tableDetailTransaksi.getSelectedRow();
+
+            String tampungIdResep = tableDetailTransaksi.getValueAt(baris, 0).toString();
+            String tampungIdPasien = tableDetailTransaksi.getValueAt(baris, 1).toString();
+            String tampungTotal = tableDetailTransaksi.getValueAt(baris, 2).toString();
+            String tampungPembayaran = tableDetailTransaksi.getValueAt(baris, 3).toString();
+            String tampungKembali = tableDetailTransaksi.getValueAt(baris, 4).toString();
+
+            txtIr.setText(tampungIdResep);
+            txtIp.setText(tampungIdPasien);
+            txtTtl.setText(tampungTotal);
+            txtPb.setText(tampungPembayaran);
+            txtKem.setText(tampungKembali);
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+    }//GEN-LAST:event_tableDetailTransaksiMouseClicked
 
     /**
      * @param args the command line arguments

@@ -33,6 +33,19 @@ private CRUD Perintah;
             modelPoli.addColumn("Jam");
             modelPoli.addColumn("Jam 1");
             
+            Statement tampilData = Perintah.koneksidb.createStatement();
+            ResultSet barisData = tampilData.executeQuery("SELECT * FROM t_poli");
+            while (barisData.next()) {
+                Object[] isiBaris = {
+                    barisData.getString("id_poli"),
+                    barisData.getString("nama"),
+                    barisData.getString("poli"),
+                    barisData.getString("jam"),
+                    barisData.getString("jam1")
+                };
+            modelPoli.addRow(isiBaris);
+        }
+            
             tablePoli.setModel(modelPoli);
         } catch (Exception e) {
         }
@@ -130,6 +143,11 @@ private CRUD Perintah;
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tablePoli.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tablePoliMouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(tablePoli);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -238,6 +256,7 @@ private CRUD Perintah;
                 java.sql.Time jm = java.sql.Time.valueOf(txtJm.getText());
                 java.sql.Time jm1 = java.sql.Time.valueOf(txtJm1.getText());
                 Perintah.ubahPoli(ip, nm, pl, jm, jm1);
+                tampilDataPoli();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
@@ -276,6 +295,7 @@ private CRUD Perintah;
                     txtPl.setText(Perintah.VAR_POLI);
                     txtJm.setText(Perintah.VAR_JAM);
                     txtJm1.setText(Perintah.VAR_JAM1);
+                    tampilDataPoli();
                 }
             }
         } catch (Exception e) {
@@ -299,6 +319,7 @@ private CRUD Perintah;
                 txtPl.setText(null);
                 txtJm.setText(null);
                 txtJm1.setText(null);
+                tampilDataPoli();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e);
@@ -321,6 +342,27 @@ private CRUD Perintah;
             JOptionPane.showMessageDialog(null, e.getMessage());
         }
     }//GEN-LAST:event_txtIpKeyPressed
+
+    private void tablePoliMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tablePoliMouseClicked
+        // TODO add your handling code here:
+        try {
+            int baris = tablePoli.getSelectedRow();
+
+            String tampungIdPoli = tablePoli.getValueAt(baris, 0).toString();
+            String tampungNama = tablePoli.getValueAt(baris, 1).toString();
+            String tampungPoli = tablePoli.getValueAt(baris, 2).toString();
+            String tampungJam = tablePoli.getValueAt(baris, 3).toString();
+            String tampungJam1 = tablePoli.getValueAt(baris, 4).toString();
+
+            txtIp.setText(tampungIdPoli);
+            txtNm.setText(tampungNama);
+            txtPl.setText(tampungPoli);
+            txtJm.setText(tampungJam);
+            txtJm1.setText(tampungJam1);
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+    }//GEN-LAST:event_tablePoliMouseClicked
 
     /**
      * @param args the command line arguments
