@@ -7,6 +7,7 @@
 -- Server version: 5.7.39
 -- PHP Version: 8.3.26
 
+
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
